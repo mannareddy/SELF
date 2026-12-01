@@ -25711,18 +25711,34 @@ function updateNav(){
       }
     }
   }
+  /* DIRECT LANDING. The old version smooth-scrolled the whole way (often 10,000 to
+     90,000px), stopped, re-measured, and re-aimed up to ten times while accordions
+     and images were still changing the layout, which read as the page wandering
+     up and down before it found the section. Now: jump straight to the target in
+     one instant move, then hold it under the nav bar with per-frame instant
+     corrections until the layout has been still for a moment (or the reader
+     touches, scrolls or types, which hands control straight back). */
   window.navLandOn = function(target){
     if(!target) return;
-    preloadAbove(target);
-    var tries = 0, MAX = 10, t0 = Date.now();
-    function pass(){
-      var d = target.getBoundingClientRect().top - NAV_OFFSET;
-      if(Math.abs(d) <= 3 || tries >= MAX || Date.now() - t0 > 12000){ cacheSectionTops(); return; }
-      tries++;
-      window.scrollBy({top: d, left: 0, behavior: Math.abs(d) > 400 ? 'smooth' : 'instant'});
-      requestAnimationFrame(function(){ requestAnimationFrame(function(){ scrollIdle(pass, 3500); }); });
+    var t0 = Date.now(), lastMove = Date.now(), stopped = false;
+    var EVENTS = ['wheel','touchstart','keydown','mousedown'];
+    function cancel(){ stopped = true; }
+    EVENTS.forEach(function(ev){ window.addEventListener(ev, cancel, {passive:true}); });
+    function finish(){
+      EVENTS.forEach(function(ev){ window.removeEventListener(ev, cancel); });
+      cacheSectionTops();
     }
-    pass();
+    function place(){
+      var d = target.getBoundingClientRect().top - NAV_OFFSET;
+      if(Math.abs(d) > 1){ window.scrollBy({top: d, left: 0, behavior: 'instant'}); lastMove = Date.now(); }
+    }
+    place();
+    (function tick(){
+      var now = Date.now();
+      if(stopped || now - t0 > 3000 || now - lastMove > 600){ finish(); return; }
+      place();
+      requestAnimationFrame(tick);
+    })();
   };
 
   document.querySelectorAll(NAV_LINK_SEL).forEach(function(link){
