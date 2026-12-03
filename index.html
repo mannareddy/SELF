@@ -4365,6 +4365,14 @@ section .sec-sub.sec-sub{
 #mom-settling-detail figure:not(.love-split-fig) img, #mom-settling-detail figure:not(.love-split-fig) img.sz-img{width:100% !important;max-width:100% !important;max-height:none !important;height:auto !important;margin-left:0 !important;margin-right:0 !important;}
 }
 </style>
+<style id="hand-not-verdict-image-width-css">
+/* Desktop: the two pictures in A Hand Is Not a Verdict run the full width of the card's text instead of shrinking to fit one screen height. */
+@media (min-width:901px){
+  #hand-not-verdict-detail figure:not(.love-split-fig), #hand-not-verdict-detail figure.sz-fig:not(.love-split-fig), #hand-not-verdict-detail figure.art-dark:not(.love-split-fig), #hand-not-verdict-detail figure.art-light:not(.love-split-fig){width:100% !important;max-width:100% !important;margin-left:0 !important;margin-right:0 !important;}
+  #hand-not-verdict-detail figure:not(.love-split-fig) img, #hand-not-verdict-detail figure:not(.love-split-fig) img.sz-img, #hand-not-verdict-detail .sz-wrap img{width:100% !important;max-width:100% !important;max-height:none !important;height:auto !important;margin-left:0 !important;margin-right:0 !important;}
+  #hand-not-verdict-detail .sz-wrap{max-width:100% !important;width:100% !important;margin-left:0 !important;margin-right:0 !important;}
+}
+</style>
 <style id="nested-subcard-phone-gap-css">
 /* Nested subcards on a phone: the same 32px gap The Katha Ladder uses (24px under the card plus 8px above the next),
    so every section reads with one rhythm. Phone only; desktop spacing is untouched. */
