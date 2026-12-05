@@ -3053,7 +3053,7 @@ h4 {
    marking where the previous section ends and the next begins. Absolutely positioned,
    so it adds no height and never shifts layout. Add class "no-rule" to a .label to skip it. */
 .label{position:relative;}
-.label:not(.no-rule)::before{content:"";position:absolute;left:0;right:0;top:-34px;height:2px;background:linear-gradient(90deg,transparent 0%,var(--gold) 10%,var(--gold) 90%,transparent 100%);pointer-events:none;}
+.label:not(.no-rule)::before{content:"";position:absolute;left:50%;transform:translateX(-50%);width:min(980px,calc(100vw - 48px));top:-34px;height:2px;background:linear-gradient(90deg,transparent 0%,var(--gold) 10%,var(--gold) 90%,transparent 100%);pointer-events:none;}
 /* ── GLOBAL BODY TEXT NORMALIZATION ──────────────────────────────────────── */
 /* All serif prose inside cards, boxes, quotes — locked to one size */
 .framework-card p,
