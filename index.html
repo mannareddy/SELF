@@ -5195,7 +5195,7 @@ html.sz-lock,html.sz-lock body{overflow:hidden !important;}
     <div class="why-card" style="text-align:left;display:flex;flex-direction:column;">
       <h4 style="margin-bottom:10px;">Ready to practice</h4>
       <p style="margin-bottom:16px;">You want something to actually do today &mdash; not more theory.</p>
-      <a href="#ego-checklist" style="font-family:var(--sans);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-top:auto;">Go to Daily Practice &rarr;</a>
+      <a href="#void-test" style="font-family:var(--sans);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-top:auto;">Go to Daily Practice &rarr;</a>
     </div>
     <div class="why-card" style="text-align:left;display:flex;flex-direction:column;">
       <h4 style="margin-bottom:10px;">Here about the token</h4>
@@ -27250,6 +27250,19 @@ function toggleTheme(){
       setTimeout(function(){ goTo(initialId); }, 50);
     }
   }
+})();
+
+/* Door-card links ("Read the Framework", "Go to Daily Practice", "Go to the Contract") jump thousands of pixels. The plain browser jump gets thrown off as lazy images above the target load and resize the page, so it landed on the wrong section. Use the same land-and-hold routine as the menus. */
+(function(){
+  document.querySelectorAll('.why-card a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href').slice(1), t = id && document.getElementById(id);
+      if(!t || !window.navLandOn) return;
+      e.preventDefault();
+      history.pushState ? history.pushState(null,'','#'+id) : (location.hash = id);
+      window.navLandOn(t);
+    });
+  });
 })();
 
 /* Late re-anchor for the deep links into Angles Seventeen and Eighteen, the last and tallest cards of the Skeptics list: on a first tap the outer wrap is still growing when the first scroll starts, so settle once more after the animation. */
