@@ -2480,6 +2480,17 @@ section{scroll-margin-top:56px;}
 @media(max-width:640px){
   .section-collapse-wrap.sec-stack-wrap{margin-bottom:24px !important;}
 }
+/* ── MAYA SECTION: Expand button sits beside the card label on the right ──
+   The stacked Maya cards (Measure, Necessity, Two Powers, Dark Room, Vikshepa, Three Chains...)
+   used to drop the Expand button under the title on phones, which made the closed list read as a
+   long chain. Keep title + subtitle on the left and the button on the right at every width. */
+#maya-section .ego-sub-header.sec-stack-hdr{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:24px;row-gap:0;}
+#maya-section .ego-sub-header.sec-stack-hdr .collapse-toggle-btn{justify-self:end;align-self:center;margin-bottom:0;white-space:nowrap;}
+@media(max-width:640px){
+  #maya-section .ego-sub-header.sec-stack-hdr{column-gap:12px;}
+  #maya-section .ego-sub-header.sec-stack-hdr .collapse-toggle-btn{padding:9px 12px;letter-spacing:2px;font-size:10px;}
+  #maya-section .ego-sub-header.sec-stack-hdr .ego-sub-header-text p{letter-spacing:2.5px;line-height:1.7;}
+}
 /* Canon-map cards: tighter gaps between stacked cards on phones */
 @media(max-width:640px){
   #canon-all-content > .section-collapse-wrap{margin-bottom:20px !important;}
