@@ -4486,15 +4486,15 @@ html.sz-lock,html.sz-lock body{overflow:hidden !important;}
    Gap between stacked subcards = 28px (8px above the header + 20px under the card), as in The Shvetashvatara.
    The doubled :not(#id) only raises specificity so this wins over the older per-card rules. */
 @media (min-width:641px){
-  body:not(#_a):not(#_b) .section-collapse-wrap > :is(.nested-sub-header,.sec-stack-hdr) + .section-collapse-wrap:has(+ :is(.nested-sub-header,.sec-stack-hdr)){margin-top:0 !important;margin-bottom:20px !important;}
-  body:not(#_a):not(#_b) .section-collapse-wrap > .section-collapse-wrap + :is(.nested-sub-header,.sec-stack-hdr){margin-top:8px !important;margin-bottom:8px !important;}
+  body:not(#_a):not(#_b) .section-collapse-wrap > .nested-sub-header + .section-collapse-wrap:has(+ .nested-sub-header){margin-top:0 !important;margin-bottom:20px !important;}
+  body:not(#_a):not(#_b) .section-collapse-wrap > .section-collapse-wrap + .nested-sub-header{margin-top:8px !important;margin-bottom:8px !important;}
 }
 /* Card level (cards stacked in a section or group): the same 56px gap as The Physiology of Breath
    (48px under each card + 8px under the header), desktop only. Subcard spacing above is separate. */
 @media (min-width:641px){
-  body:not(#_a):not(#_b) :not(.framework-subcards) > :is(.ego-sub-header:not(.nested-sub-header):not(.sec-stack-hdr)) + .section-collapse-wrap{margin-top:0 !important;}
-  body:not(#_a):not(#_b) :not(.framework-subcards) > :is(.ego-sub-header:not(.nested-sub-header):not(.sec-stack-hdr)) + .section-collapse-wrap:has(+ :is(.ego-sub-header:not(.nested-sub-header):not(.sec-stack-hdr))){margin-bottom:48px !important;}
-  body:not(#_a):not(#_b) :not(.framework-subcards) > :is(.ego-sub-header:not(.nested-sub-header):not(.sec-stack-hdr)) + .section-collapse-wrap + :is(.ego-sub-header:not(.nested-sub-header):not(.sec-stack-hdr)){margin-top:0 !important;margin-bottom:8px !important;}
+  body:not(#_a):not(#_b) :not(.framework-subcards) > :is(.ego-sub-header:not(.nested-sub-header)) + .section-collapse-wrap{margin-top:0 !important;}
+  body:not(#_a):not(#_b) :not(.framework-subcards) > :is(.ego-sub-header:not(.nested-sub-header)) + .section-collapse-wrap:has(+ :is(.ego-sub-header:not(.nested-sub-header))){margin-bottom:48px !important;}
+  body:not(#_a):not(#_b) :not(.framework-subcards) > :is(.ego-sub-header:not(.nested-sub-header)) + .section-collapse-wrap + :is(.ego-sub-header:not(.nested-sub-header)){margin-top:0 !important;margin-bottom:8px !important;}
 }
 /* Subcard headers run the full width of the card text */
 body:not(#_a):not(#_b) #shvetashvatara-detail > .ego-sub-header,
