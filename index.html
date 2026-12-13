@@ -4463,6 +4463,21 @@ img.sz-img{cursor:zoom-in;}
 html.sz-lock,html.sz-lock body{overflow:hidden !important;}
 </style>
 
+<style id="captioned-image-fit-css">
+/* Desktop (901px+): a picture with a caption under it must fit one screen together with that caption.
+   The general fit rule (desktop-image-fit-css) only subtracts the nav and 36px, which left no room for the
+   caption and the figure margins, so the picture ran off the bottom. For any figure that has a caption this
+   takes about 90px more off the height cap. It works by redefining --img-fit-h on that figure, so every
+   existing image rule that reads it follows automatically; width follows the height (aspect ratio kept) and
+   the picture stays centred. Kural frames and the love split pane keep their own sizing. Phones and tablets
+   are unchanged. */
+@media (min-width:901px){
+  figure:has(figcaption):not(.kural-frame):not(.love-split-fig){
+    --img-fit-h:max(280px, calc(100vh - var(--nav-h, 44px) - 126px));
+  }
+}
+</style>
+
 <style id="kural-img-fit-css">
 /* Kural images: section-level rules (#svasthya, #ladder-of-intention) force max-height:none !important,
    so these selectors are more specific to win. Desktop: image spans the full text width and is set to
