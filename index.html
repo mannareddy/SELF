@@ -4315,6 +4315,15 @@ section .sec-sub.sec-sub{
 #rama-sita-price figure:not(.love-split-fig) img, #rama-sita-innocence figure:not(.love-split-fig) img, #rama-sita-proof figure:not(.love-split-fig) img, #rama-sita-role figure:not(.love-split-fig) img{width:100% !important;max-width:100% !important;max-height:none !important;height:auto !important;margin-left:0 !important;margin-right:0 !important;}
 }
 </style>
+<style id="mobile-card-gap-css">
+/* Phones (640px and under): stacked cards sit close together, like the canon-map cards. A closed card leaves 12px under it, an open card 20px.
+   Desktop keeps its 48px rhythm, and nested subcards keep their own gap. */
+@media (max-width:640px){
+  body:not(#_a):not(#_b) :not(.framework-subcards) > .ego-sub-header:not(.nested-sub-header) + .section-collapse-wrap:has(+ .ego-sub-header:not(.nested-sub-header)){margin-bottom:20px !important;}
+  body:not(#_a):not(#_b) :not(.framework-subcards) > .ego-sub-header:not(.nested-sub-header) + .section-collapse-wrap.collapsed:has(+ .ego-sub-header:not(.nested-sub-header)){margin-bottom:12px !important;}
+  body:not(#_a):not(#_b) :not(.framework-subcards) > .ego-sub-header:not(.nested-sub-header) + .section-collapse-wrap + .ego-sub-header:not(.nested-sub-header){margin-top:0 !important;margin-bottom:8px !important;}
+}
+</style>
 <style id="pullquote-width-css">
 /* Desktop only (901px+): pull-quote boxes span the full width of their text column (capped at 900px,
    the standard text column), so they line up with the content above and below. Phones and tablets are unchanged. */
