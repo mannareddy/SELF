@@ -4372,6 +4372,15 @@ section .sec-sub.sec-sub{
   body:not(#_a):not(#_b) :is(#interrupting-the-reaction,#framework,#full-attention,#bondage-of-knowing,#portals-to-presence,#ripple-to-world,#masters,#matrix-of-logic,#excavating-the-self,#mirror-of-the-veda,#orders-of-reality,#two-paths-truth) .section-collapse-wrap:has(> .framework-subcards){max-width:none !important;margin-left:-74px !important;margin-right:-74px !important;}
 }
 </style>
+<style id="ir-group-spacing-css">
+/* Interrupting the Reaction: same row rhythm as the other card sections (56px desktop, 14px mobile). */
+body:not(#_a):not(#_b) #interrupting-the-reaction .fa-cards{gap:0 !important;--ir-row:56px;}
+body:not(#_a):not(#_b) #interrupting-the-reaction .ir-group-wrap{gap:var(--ir-row) !important;margin:0 0 var(--ir-row) !important;}
+body:not(#_a):not(#_b) #interrupting-the-reaction .ir-group-wrap::before{display:none !important;}
+body:not(#_a):not(#_b) #interrupting-the-reaction .ir-group-wrap > :first-child{margin-top:var(--ir-row) !important;}
+body:not(#_a):not(#_b) #interrupting-the-reaction .ir-group-wrap:last-child{margin-bottom:0 !important;}
+@media (max-width:640px){body:not(#_a):not(#_b) #interrupting-the-reaction .fa-cards{--ir-row:14px;}}
+</style>
 <style id="pullquote-width-css">
 /* Desktop only (901px+): pull-quote boxes span the full width of their text column (capped at 900px,
    the standard text column), so they line up with the content above and below. Phones and tablets are unchanged. */
@@ -9843,8 +9852,7 @@ body:not(#_a):not(#_b) #oubaitori-group > .section-collapse-wrap{max-width:none 
 <section class="section" id="full-attention" style="scroll-margin-top:56px;">
   <span class="label">Daily Practice</span>
   <p class="phil-line bright sec-title" style="margin-bottom:8px;">How to Pay Full Attention</p>
-  <p class="phil-line dim sec-sub" style="margin-bottom:8px;max-width:820px;margin-left:auto;margin-right:auto;text-align:left;">Five concrete daily disciplines, then the cues, images and sitting practices that keep them going &mdash; where the doorways above ask for nothing but noticing, these ask for a little repetition.</p>
-  <p class="phil-line dim" style="margin-bottom:36px;max-width:820px;margin-left:auto;margin-right:auto;text-align:left;">Under all five is the same three-part motion: notice where it went, return it without penalty, hold it a little past comfortable.</p>
+  <p class="phil-line dim sec-sub" style="margin-bottom:36px;max-width:820px;margin-left:auto;margin-right:auto;text-align:left;">Five daily disciplines, with cues and sitting practices to keep them going. All share one motion: notice where attention went, return it without penalty, and hold it a little past comfortable.</p>
   <div style="max-width:820px;margin:0 auto;text-align:left;">
     <div style="text-align:center;margin-bottom:8px;">
       <button class="collapse-toggle-btn" onclick="sectionCollapse('full-attention-full-content',this)">Expand &#9660;</button>
@@ -9862,7 +9870,6 @@ body:not(#_a):not(#_b) #oubaitori-group > .section-collapse-wrap{max-width:none 
       <div class="sl-stage"><span class="sl-num">4</span><div class="sl-name">The Daily Check-In</div><p class="sl-desc">Pause and ask: what am I doing right now? Why am I doing it? Is this aligned with my <span class="gloss">dharma<span class="gloss-btn" onclick="toggleGloss(this)" onkeydown="glossKeydown(event,this)" role="button" tabindex="0" aria-label="Define dharma">+</span><span class="gloss-pop">Right action or duty &mdash; the personal-scale expression of Rita, cosmic order, at the level of a single life.</span></span>?</p></div>
       <div class="sl-stage" style="border-left:2px solid var(--gold);"><span class="sl-num" style="color:var(--gold);">5</span><div class="sl-name" style="color:var(--gold);">The Pause Protocol</div><p class="sl-desc">The RRRR Protocol in miniature: observe before speaking or reacting &mdash; replacing an automatic reaction with a conscious response.</p></div>
     </div><div id="one-task-not-ten-pulls" style="max-width:820px;margin:22px auto 8px;text-align:left;scroll-margin-top:72px;"><p style="font-family:var(--sans);font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);opacity:.75;margin:0 0 10px;">One Task, Not Ten Pulls</p><p class="sl-desc">The Rule of One has a cost on the other side. Every switch between tasks means finding the place again, and the finding is where the energy goes. Ten small switches can leave a person feeling busier and more scattered than one long stretch of work would.</p><figure style="margin:20px 0 24px;text-align:left;scroll-margin-top:72px;"><img src="./assets/images/one-task-not-ten-pulls.webp" alt="A slide on cream with two panels. On the left, a small dot sends out many jagged arrows in every direction, with the text: switching between tasks wastes mental energy, increases stress and leaves the mind scattered, and the brain needs significant recovery time to refocus. On the right, one dot sends a single broad green arrow straight ahead, with the text: single-pointed concentration, choosing one task and staying with it until completion, steadies the mind and improves the quality of work." width="1376" height="735" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;box-sizing:border-box;border:1.5px solid rgba(var(--accent-gold-rgb),0.45);"><figcaption style="font-family:var(--sans);font-size:10.5px;letter-spacing:1px;color:var(--dim);line-height:1.7;margin-top:10px;">Many pulls, or one line.</figcaption></figure><p class="sl-desc" style="margin-bottom:0;">Count the switches in the last hour. What pulled you each time?</p></div>
-    </div>
         </div>
       </div>
       <div id="everyday-cues" class="framework-subcard collapsed" style="scroll-margin-top:56px;">
@@ -10002,6 +10009,7 @@ body:not(#_a):not(#_b) #oubaitori-group > .section-collapse-wrap{max-width:none 
       </div>
     </div>
   </div>
+</div>
 </section>
 <span class="continue-hint">continue</span>
 
