@@ -4616,12 +4616,27 @@ body:not(#_a):not(#_b) #oubaitori-group > .section-collapse-wrap{max-width:none 
 #canon-layers-detail figure:not(.love-split-fig),#examined-life-detail figure:not(.love-split-fig){width:100% !important;max-width:100% !important;margin-left:0 !important;margin-right:0 !important;}
 #canon-layers-detail figure:not(.love-split-fig) img,#examined-life-detail figure:not(.love-split-fig) img{width:100% !important;max-width:100% !important;max-height:none !important;height:auto !important;margin-left:0 !important;margin-right:0 !important;box-sizing:border-box;}
 </style>
-<style id="fa-term-css">
-/* Mirror of the Veda: the Sanskrit term (Pratyaksha / Anumana / Shabda) lives in the card header,
-   under the label, so it is visible whether the card is open or closed. */
-body:not(#_a):not(#_b):not(#_c) .framework-subcard.fa-term-card > .fa-term{grid-column:1;grid-row:3;margin:12px 0 0;font-family:var(--sans);font-size:11px;letter-spacing:3px;line-height:1.6;color:var(--gold);opacity:.85;}
-body:not(#_a):not(#_b):not(#_c) .framework-subcard.fa-term-card > .framework-subcard-content{grid-row:4;}
-.fa-term .gloss{color:var(--gold);}
+<style id="root-diag-width-css">
+/* The Root Diagnosis: card rows (Five-Step Engine, The Swing, Dissatisfaction, ...) and everything opened
+   inside them line up with the Tyranny of Samsara image above (820px) instead of running 900px wide. */
+#mistaken-identity #root-diag-group .ego-sub-header,
+#mistaken-identity #root-diag-group .section-collapse-wrap,
+#mistaken-identity #root-diag-group .framework-grid,
+#mistaken-identity #root-diag-group .superordinate-box{max-width:820px !important;}
+</style>
+<style id="fa-gloss-label-css">
+/* Mirror of the Veda: the Sanskrit term sits in the card's label line, under the card name. */
+.framework-subcard > .section-collapse-label.fa-gloss-label .gloss{color:var(--gold);border-bottom:0;}
+.framework-subcard > .section-collapse-label.fa-gloss-label .gloss-btn{font-size:12px;letter-spacing:0;}
+</style>
+<style id="expand-cards-width-css">
+/* Digging For The Self, Shiva Sutras, The Bondage of "Knowing", The Mirror of the Veda: the expand-card rows
+   were widened to ~968px on desktop. Bring them back to the 820px reading column, like The Root Diagnosis. */
+@media (min-width:901px){
+  body:not(#_a):not(#_b):not(#_c) :is(#excavating-the-self,#matrix-of-logic,#bondage-of-knowing,#mirror-of-the-veda) .section-collapse-wrap:has(> .framework-subcards){max-width:820px !important;margin-left:auto !important;margin-right:auto !important;}
+}
+/* The Mirror's top image was 720px; match the 820px column the cards now use. */
+#mirror-of-the-veda > figure.art-dark,#mirror-of-the-veda > figure.art-light{max-width:820px !important;}
 </style>
 </head>
 <body>
@@ -7497,25 +7512,22 @@ body:not(#_a):not(#_b):not(#_c) .framework-subcard.fa-term-card > .framework-sub
     </div>
     <div id="mirror-full-content" class="section-collapse-wrap collapsed">
     <div class="framework-subcards fa-cards">
-      <div id="tool-pratyaksha" class="framework-subcard collapsed fa-term-card" style="scroll-margin-top:56px;">
-        <h4>Direct Perception</h4><p class="section-collapse-label" style="margin-top:0;margin-bottom:8px;">Direct perception, the first means</p>
-        <div class="fa-term"><span class="gloss">Pratyaksha<span class="gloss-btn" onclick="toggleGloss(this)" onkeydown="glossKeydown(event,this)" role="button" tabindex="0" aria-label="Define Pratyaksha">+</span><span class="gloss-pop">Direct perception &mdash; the five senses contacting an object. The foundation of empirical science, and the first of the three traditional means of knowledge.</span></span></div>
+      <div id="tool-pratyaksha" class="framework-subcard collapsed" style="scroll-margin-top:56px;">
+        <h4>Direct Perception</h4><p class="section-collapse-label fa-gloss-label" style="margin-top:0;margin-bottom:8px;"><span class="gloss">Pratyaksha<span class="gloss-btn" onclick="toggleGloss(this)" onkeydown="glossKeydown(event,this)" role="button" tabindex="0" aria-label="Define Pratyaksha">+</span><span class="gloss-pop">Direct perception &mdash; the five senses contacting an object. The foundation of empirical science, and the first of the three traditional means of knowledge.</span></span> &middot; the first means</p>
         <div class="framework-subcard-content">
 
       <p style="margin:0;">The senses meeting an object. Deceivable &mdash; and it needs something to point at. The one doing the looking can't also be the thing looked at.</p>
         </div>
       </div>
-      <div id="tool-anumana" class="framework-subcard collapsed fa-term-card" style="scroll-margin-top:56px;">
-        <h4>Inference</h4><p class="section-collapse-label" style="margin-top:0;margin-bottom:8px;">Inference: smoke implies fire</p>
-        <div class="fa-term"><span class="gloss">Anumana<span class="gloss-btn" onclick="toggleGloss(this)" onkeydown="glossKeydown(event,this)" role="button" tabindex="0" aria-label="Define Anumana">+</span><span class="gloss-pop">Inference &mdash; logic and deduction based on a known relationship, such as inferring fire from smoke. The second of the three traditional means of knowledge.</span></span></div>
+      <div id="tool-anumana" class="framework-subcard collapsed" style="scroll-margin-top:56px;">
+        <h4>Inference</h4><p class="section-collapse-label fa-gloss-label" style="margin-top:0;margin-bottom:8px;"><span class="gloss">Anumana<span class="gloss-btn" onclick="toggleGloss(this)" onkeydown="glossKeydown(event,this)" role="button" tabindex="0" aria-label="Define Anumana">+</span><span class="gloss-pop">Inference &mdash; logic and deduction based on a known relationship, such as inferring fire from smoke. The second of the three traditional means of knowledge.</span></span> &middot; smoke implies fire</p>
         <div class="framework-subcard-content">
 
       <p style="margin:0;">Smoke implies fire &mdash; reasoning from a shared mark to what it belongs to. Needs two things to compare. What has no second thing to compare against gives logic nothing to grip.</p>
         </div>
       </div>
-      <div id="tool-shabda" class="framework-subcard collapsed fa-term-card" style="scroll-margin-top:56px;">
-        <h4>Testimony</h4><p class="section-collapse-label" style="margin-top:0;margin-bottom:8px;">Testimony, the third means</p>
-        <div class="fa-term"><span class="gloss">Shabda<span class="gloss-btn" onclick="toggleGloss(this)" onkeydown="glossKeydown(event,this)" role="button" tabindex="0" aria-label="Define Shabda">+</span><span class="gloss-pop">Testimony &mdash; specifically the Vedic texts, held in this tradition to be free of the ordinary defects of a human author because they weren't authored, only cognized and transmitted. The third of the three traditional means of knowledge, and the only one that doesn't require an object.</span></span></div>
+      <div id="tool-shabda" class="framework-subcard collapsed" style="scroll-margin-top:56px;">
+        <h4>Testimony</h4><p class="section-collapse-label fa-gloss-label" style="margin-top:0;margin-bottom:8px;"><span class="gloss">Shabda<span class="gloss-btn" onclick="toggleGloss(this)" onkeydown="glossKeydown(event,this)" role="button" tabindex="0" aria-label="Define Shabda">+</span><span class="gloss-pop">Testimony &mdash; specifically the Vedic texts, held in this tradition to be free of the ordinary defects of a human author because they weren't authored, only cognized and transmitted. The third of the three traditional means of knowledge, and the only one that doesn't require an object.</span></span> &middot; the third means</p>
         <div class="framework-subcard-content">
 
       <p style="margin:0;">Words, taken as evidence. The only tool of the three that was never built to examine an object in the first place &mdash; which is exactly the shape of the gap it's used to fill here.</p>
