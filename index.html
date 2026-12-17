@@ -4387,6 +4387,12 @@ body:not(#_a):not(#_b) #interrupting-the-reaction .ir-group-wrap .framework-subc
 body:not(#_a):not(#_b) #interrupting-the-reaction .ir-group-wrap .framework-subcard > .section-collapse-label{font-family:var(--serif) !important;font-size:13px !important;font-style:italic;letter-spacing:0 !important;line-height:1.85 !important;text-transform:none !important;color:var(--grey) !important;}
 @media (max-width:640px){body:not(#_a):not(#_b) #interrupting-the-reaction .ir-group-wrap .framework-subcard > h4{font-size:12.5px !important;letter-spacing:1px;}}
 </style>
+<style id="ir-subcard-gap-css">
+/* Sub-cards use the site's nested-card rhythm: 28px desktop, 32px mobile. */
+body:not(#_a):not(#_b) #interrupting-the-reaction .ir-group-wrap{gap:28px !important;}
+body:not(#_a):not(#_b) #interrupting-the-reaction .ir-group-wrap > :first-child{margin-top:28px !important;}
+@media (max-width:640px){body:not(#_a):not(#_b) #interrupting-the-reaction .ir-group-wrap{gap:32px !important;}body:not(#_a):not(#_b) #interrupting-the-reaction .ir-group-wrap > :first-child{margin-top:32px !important;}body:not(#_a):not(#_b) #interrupting-the-reaction .ir-group-wrap:not(.collapsed):not(:last-child){margin-bottom:32px !important;}}
+</style>
 <style id="pullquote-width-css">
 /* Desktop only (901px+): pull-quote boxes span the full width of their text column (capped at 900px,
    the standard text column), so they line up with the content above and below. Phones and tablets are unchanged. */
