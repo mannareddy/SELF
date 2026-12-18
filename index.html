@@ -4323,6 +4323,14 @@ section .sec-sub.sec-sub{
 #rama-sita-price figure:not(.love-split-fig) img, #rama-sita-innocence figure:not(.love-split-fig) img, #rama-sita-proof figure:not(.love-split-fig) img, #rama-sita-role figure:not(.love-split-fig) img{width:100% !important;max-width:100% !important;max-height:none !important;height:auto !important;margin-left:0 !important;margin-right:0 !important;}
 }
 </style>
+<style id="upf-image-width-css">
+/* Desktop: pictures in the three processed-food cards (Processing Spectrum, Four Questions at the Shelf, The Daily Swap) run the full width of their card text instead of shrinking to fit one screen height. */
+@media (min-width:901px){
+#upf-spectrum-content figure:not(.love-split-fig), #upf-decision-tree-content figure:not(.love-split-fig), #upf-swap-matrix-content figure:not(.love-split-fig), #upf-spectrum-content figure.sz-fig:not(.love-split-fig), #upf-decision-tree-content figure.sz-fig:not(.love-split-fig), #upf-swap-matrix-content figure.sz-fig:not(.love-split-fig){width:100% !important;max-width:100% !important;margin-left:0 !important;margin-right:0 !important;}
+#upf-spectrum-content figure:not(.love-split-fig) img, #upf-spectrum-content figure:not(.love-split-fig) img.sz-img, #upf-decision-tree-content figure:not(.love-split-fig) img, #upf-decision-tree-content figure:not(.love-split-fig) img.sz-img, #upf-swap-matrix-content figure:not(.love-split-fig) img, #upf-swap-matrix-content figure:not(.love-split-fig) img.sz-img{width:100% !important;max-width:100% !important;max-height:none !important;height:auto !important;margin-left:0 !important;margin-right:0 !important;}
+#upf-spectrum-content .sz-wrap, #upf-decision-tree-content .sz-wrap, #upf-swap-matrix-content .sz-wrap{width:100% !important;max-width:100% !important;}
+}
+</style>
 <style id="mobile-card-gap-css">
 /* Phones (640px and under): stacked cards sit close together, like the canon-map cards. A closed card leaves 12px under it, an open card 20px.
    Desktop keeps its 48px rhythm, and nested subcards keep their own gap. */
