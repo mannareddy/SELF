@@ -2122,6 +2122,27 @@ section{scroll-margin-top:56px;}
 .fsc-part-title{font-family:var(--serif);font-size:17px;font-weight:400;color:var(--gold);margin:0 0 4px;line-height:1.4;}
 .fsc-part-sub{font-family:var(--serif);font-style:italic;font-size:13px;color:var(--dim);line-height:1.6;margin:0 0 14px;}
 .fsc-part{min-width:0;max-width:100%;}
+/* ── FRAMEWORK SUBCARD CONTENT HEADINGS: ONE LOOK ──────────────────────────
+   Inside an opened Framework subcard, the part titles of merged subcards
+   (.fsc-part-title, 17px gold serif) and the odd inline h3 (24px serif) did not
+   match. They now share the look of "Worth the Doing": serif, regular weight,
+   card-title scale, normal case. The collapsed subcard titles (the small caps h4
+   on the card face) keep their own deliberate style. ── */
+#framework-full-content .framework-subcard h3,
+#framework-full-content .framework-subcard .fsc-part-title{
+  font-family:var(--serif) !important;
+  font-size:clamp(19px,2vw,24px) !important;
+  font-weight:400 !important;
+  line-height:1.35 !important;
+  text-transform:none !important;
+  letter-spacing:normal !important;
+  font-style:normal !important;
+  color:var(--white) !important;
+}
+[data-theme="light"] #framework-full-content .framework-subcard h3,
+[data-theme="light"] #framework-full-content .framework-subcard .fsc-part-title{
+  color:var(--text-body) !important;
+}
 
 /* ── 5 PILLARS ───────────────────────────────────────────────────────────── */
 /* Fixed pixel size (not "at 50% 100%" sized to the box) so this gradient's
