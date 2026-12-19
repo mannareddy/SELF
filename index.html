@@ -27559,6 +27559,17 @@ function updateNav(){
       // let the open animations (.4-.55s) and pinScroll()'s 600ms hold finish,
       // and the mobile menu finish closing, before measuring anything
       var delay = (clickedCard ? 700 : (openedWrap ? 650 : 0)) + (menuOpen ? 450 : 0);
+      /* MOBILE: while the menu is open the body is pinned with position:fixed;
+         closing it leaves the page at scrollY 0 (the landing page) until the
+         delayed landing below fires, so the hero showed for ~0.5-1.2s before
+         the real section. Land on the target as soon as the menu has unlocked
+         the page (it is still fading out over it), and let navLandOn's
+         per-frame hold keep the target under the nav bar while cards open. */
+      if(menuOpen && delay > 0){
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){
+          setTimeout(function(){ window.navLandOn(target); }, 40);
+        }); });
+      }
       setTimeout(function(){
         window.navLandOn(target);
         setActive(id);
