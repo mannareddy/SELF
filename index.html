@@ -4368,11 +4368,11 @@ html body #patanjali *:not(.cmap-fig) > .sz-wrap img{width:100% !important;max-w
 }
 </style>
 <style id="mobile-card-gap-css">
-/* Phones (640px and under): stacked cards sit close together, like the canon-map cards. A closed card leaves 12px under it, an open card 20px.
-   Desktop keeps its 48px rhythm, and nested subcards keep their own gap. */
+/* Phones (640px and under): stacked cards sit close together, like the canon-map cards. Cards use the shared --card-row-gap (a closed card leaves 8px less, since the next header adds 8px).
+   Desktop uses the same variable, and nested subcards keep their own gap. */
 @media (max-width:640px){
-  body:not(#_a):not(#_b) :not(.framework-subcards) > .ego-sub-header:not(.nested-sub-header) + .section-collapse-wrap:has(+ .ego-sub-header:not(.nested-sub-header)){margin-bottom:20px !important;}
-  body:not(#_a):not(#_b) :not(.framework-subcards) > .ego-sub-header:not(.nested-sub-header) + .section-collapse-wrap.collapsed:has(+ .ego-sub-header:not(.nested-sub-header)){margin-bottom:12px !important;}
+  body:not(#_a):not(#_b) :not(.framework-subcards) > .ego-sub-header:not(.nested-sub-header) + .section-collapse-wrap:has(+ .ego-sub-header:not(.nested-sub-header)){margin-bottom:var(--card-row-gap) !important;}
+  body:not(#_a):not(#_b) :not(.framework-subcards) > .ego-sub-header:not(.nested-sub-header) + .section-collapse-wrap.collapsed:has(+ .ego-sub-header:not(.nested-sub-header)){margin-bottom:calc(var(--card-row-gap) - 8px) !important;}
   body:not(#_a):not(#_b) :not(.framework-subcards) > .ego-sub-header:not(.nested-sub-header) + .section-collapse-wrap + .ego-sub-header:not(.nested-sub-header){margin-top:0 !important;margin-bottom:8px !important;}
 }
 </style>
@@ -4389,11 +4389,17 @@ html body #patanjali *:not(.cmap-fig) > .sz-wrap img{width:100% !important;max-w
   body:not(#_a):not(#_b) :is(#the-gods-seen-whole,#patanjali,#forty-two,#svasthya,#ego,#pranayama,#neti-neti,#yajna-ecosystem,#compassionate-detachment,#destiny-and-free-will,#physical-correlate,#consciousness,#kaivalya,#memory-architect,#mistaken-identity,#architecture-of-momentum,#mechanics-of-mantra,#maya-section,#stairway-of-ascension,#conscious-luck,#five-aggregates,#layers-of-mind,#great-forest,#four-yogas,#anatomy-of-love,#ripple-to-world,#dark-night-section,#knowledge-not-action,#argument-from-design,#atma-vichara,#rosetta-stone,#two-geographies,#canon-map,#tat-tvam-asi,#ladder-of-intention,#interrupting-the-reaction,#gita-field-manual,#practice-paradox,#ashtavakra-gita,#sthita-prajna,#attention-currency,#sleepless-king,#masters,#glossary,#oubaitori,#master-matrix,#perceptual-chain,#dimension,#sublimation,#common-food,#architecture-of-depth,#parables) .ego-sub-header .collapse-toggle-btn{padding:9px 12px !important;letter-spacing:2px !important;font-size:10px !important;}
 }
 </style>
+<style id="card-row-gap-css">
+/* ONE gap between stacked expand cards, site-wide. Desktop was 56px (a little loose) and phones 14-20px (a little tight);
+   change these two numbers to re-space every card stack at once. Nested subcards keep their own tighter gap. */
+:root{--card-row-gap:40px;}
+@media (max-width:640px){:root{--card-row-gap:24px;}}
+</style>
 <style id="mobile-subcard-row-css">
 /* Phones (640px and under): the boxed expand cards (h4 + Expand) take the same row look as the other expand cards:
    serif name, small spaced description, a bordered Expand button on the right, no box. Desktop keeps the boxed cards. */
 @media (max-width:640px){
-  body:not(#_a):not(#_b) :is(#interrupting-the-reaction,#framework,#full-attention,#bondage-of-knowing,#portals-to-presence,#ripple-to-world,#masters,#matrix-of-logic,#excavating-the-self,#mirror-of-the-veda,#orders-of-reality,#two-paths-truth) .framework-subcards{gap:14px !important;margin-top:8px !important;}
+  body:not(#_a):not(#_b) :is(#interrupting-the-reaction,#framework,#full-attention,#bondage-of-knowing,#portals-to-presence,#ripple-to-world,#masters,#matrix-of-logic,#excavating-the-self,#mirror-of-the-veda,#orders-of-reality,#two-paths-truth) .framework-subcards{gap:var(--card-row-gap) !important;margin-top:8px !important;}
   body:not(#_a):not(#_b) :is(#interrupting-the-reaction,#framework,#full-attention,#bondage-of-knowing,#portals-to-presence,#ripple-to-world,#masters,#matrix-of-logic,#excavating-the-self,#mirror-of-the-veda,#orders-of-reality,#two-paths-truth) .framework-subcard{display:grid !important;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:0 !important;border:0 !important;background:transparent !important;}
   body:not(#_a):not(#_b) :is(#interrupting-the-reaction,#framework,#full-attention,#bondage-of-knowing,#portals-to-presence,#ripple-to-world,#masters,#matrix-of-logic,#excavating-the-self,#mirror-of-the-veda,#orders-of-reality,#two-paths-truth) .framework-subcard > h4{grid-column:1;grid-row:1;font-size:20px !important;line-height:1.25 !important;margin:0 0 4px !important;padding:0 !important;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   body:not(#_a):not(#_b) :is(#interrupting-the-reaction,#framework,#full-attention,#bondage-of-knowing,#portals-to-presence,#ripple-to-world,#masters,#matrix-of-logic,#excavating-the-self,#mirror-of-the-veda,#orders-of-reality,#two-paths-truth) .framework-subcard > .section-collapse-label{grid-column:1;grid-row:2;font-family:var(--sans) !important;font-size:9px !important;letter-spacing:1.6px !important;line-height:1.6 !important;margin:0 !important;text-transform:uppercase;color:var(--dim) !important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;}
@@ -4403,9 +4409,9 @@ html body #patanjali *:not(.cmap-fig) > .sz-wrap img{width:100% !important;max-w
 </style>
 <style id="desktop-subcard-row-css">
 /* Desktop (641px and up): the boxed expand cards take the same plain-row look as the other expand cards:
-   serif name, small spaced description, bordered Expand button on the right, no box, the same 56px between rows. */
+   serif name, small spaced description, bordered Expand button on the right, no box, the shared card row gap (--card-row-gap) between rows. */
 @media (min-width:641px){
-  body:not(#_a):not(#_b) :is(#interrupting-the-reaction,#framework,#full-attention,#bondage-of-knowing,#portals-to-presence,#ripple-to-world,#masters,#matrix-of-logic,#excavating-the-self,#mirror-of-the-veda,#orders-of-reality,#two-paths-truth) .framework-subcards{gap:56px !important;}
+  body:not(#_a):not(#_b) :is(#interrupting-the-reaction,#framework,#full-attention,#bondage-of-knowing,#portals-to-presence,#ripple-to-world,#masters,#matrix-of-logic,#excavating-the-self,#mirror-of-the-veda,#orders-of-reality,#two-paths-truth) .framework-subcards{gap:var(--card-row-gap) !important;}
   body:not(#_a):not(#_b) :is(#interrupting-the-reaction,#framework,#full-attention,#bondage-of-knowing,#portals-to-presence,#ripple-to-world,#masters,#matrix-of-logic,#excavating-the-self,#mirror-of-the-veda,#orders-of-reality,#two-paths-truth) .framework-subcard{display:grid !important;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center;padding:0 !important;border:0 !important;background:transparent !important;}
   body:not(#_a):not(#_b) :is(#interrupting-the-reaction,#framework,#full-attention,#bondage-of-knowing,#portals-to-presence,#ripple-to-world,#masters,#matrix-of-logic,#excavating-the-self,#mirror-of-the-veda,#orders-of-reality,#two-paths-truth) .framework-subcard > h4{grid-column:1;grid-row:1;font-size:30px !important;line-height:1.35 !important;margin:0 0 4px !important;padding:0 !important;}
   body:not(#_a):not(#_b) :is(#interrupting-the-reaction,#framework,#full-attention,#bondage-of-knowing,#portals-to-presence,#ripple-to-world,#masters,#matrix-of-logic,#excavating-the-self,#mirror-of-the-veda,#orders-of-reality,#two-paths-truth) .framework-subcard > .section-collapse-label{grid-column:1;grid-row:2;font-family:var(--sans) !important;font-size:9px !important;letter-spacing:4px !important;line-height:1.85 !important;margin:0 !important;text-transform:uppercase;color:var(--dim) !important;}
@@ -4417,13 +4423,12 @@ html body #patanjali *:not(.cmap-fig) > .sz-wrap img{width:100% !important;max-w
 }
 </style>
 <style id="ir-group-spacing-css">
-/* Interrupting the Reaction: same row rhythm as the other card sections (56px desktop, 14px mobile). */
-body:not(#_a):not(#_b) #interrupting-the-reaction .fa-cards{gap:0 !important;--ir-row:56px;}
+/* Interrupting the Reaction: same row rhythm as the other card sections (shared --card-row-gap). */
+body:not(#_a):not(#_b) #interrupting-the-reaction .fa-cards{gap:0 !important;--ir-row:var(--card-row-gap);}
 body:not(#_a):not(#_b) #interrupting-the-reaction .ir-group-wrap{gap:var(--ir-row) !important;margin:0 0 var(--ir-row) !important;}
 body:not(#_a):not(#_b) #interrupting-the-reaction .ir-group-wrap::before{display:none !important;}
 body:not(#_a):not(#_b) #interrupting-the-reaction .ir-group-wrap > :first-child{margin-top:var(--ir-row) !important;}
 body:not(#_a):not(#_b) #interrupting-the-reaction .ir-group-wrap:last-child{margin-bottom:0 !important;}
-@media (max-width:640px){body:not(#_a):not(#_b) #interrupting-the-reaction .fa-cards{--ir-row:14px;}}
 </style>
 <style id="ir-subcard-type-css">
 /* Interrupting the Reaction sub-cards: same type as nested sub-headers elsewhere on the site. */
@@ -4667,11 +4672,11 @@ html.sz-lock,html.sz-lock body{overflow:hidden !important;}
   body:not(#_a):not(#_b) .section-collapse-wrap > .nested-sub-header + .section-collapse-wrap:has(+ .nested-sub-header){margin-top:0 !important;margin-bottom:20px !important;}
   body:not(#_a):not(#_b) .section-collapse-wrap > .section-collapse-wrap + .nested-sub-header{margin-top:8px !important;margin-bottom:8px !important;}
 }
-/* Card level (cards stacked in a section or group): the same 56px gap as The Physiology of Breath
-   (48px under each card + 8px under the header), desktop only. Subcard spacing above is separate. */
+/* Card level (cards stacked in a section or group): the shared --card-row-gap, i.e. the gap minus the 8px
+   under the header, desktop only. Subcard spacing above is separate. */
 @media (min-width:641px){
   body:not(#_a):not(#_b) :not(.framework-subcards) > :is(.ego-sub-header:not(.nested-sub-header)) + .section-collapse-wrap{margin-top:0 !important;}
-  body:not(#_a):not(#_b) :not(.framework-subcards) > :is(.ego-sub-header:not(.nested-sub-header)) + .section-collapse-wrap:has(+ :is(.ego-sub-header:not(.nested-sub-header))){margin-bottom:48px !important;}
+  body:not(#_a):not(#_b) :not(.framework-subcards) > :is(.ego-sub-header:not(.nested-sub-header)) + .section-collapse-wrap:has(+ :is(.ego-sub-header:not(.nested-sub-header))){margin-bottom:calc(var(--card-row-gap) - 8px) !important;}
   body:not(#_a):not(#_b) :not(.framework-subcards) > :is(.ego-sub-header:not(.nested-sub-header)) + .section-collapse-wrap + :is(.ego-sub-header:not(.nested-sub-header)){margin-top:0 !important;margin-bottom:8px !important;}
 }
 /* Subcard headers run the full width of the card text */
