@@ -4735,6 +4735,38 @@ body:not(#_a):not(#_b) #oubaitori-group > .section-collapse-wrap{max-width:none 
   #the-gods-seen-whole figure:not(.love-split-fig) img, #the-gods-seen-whole figure:not(.love-split-fig) img.sz-img{width:100% !important;max-width:100% !important;max-height:none !important;height:auto !important;margin-left:0 !important;margin-right:0 !important;}
 }
 </style>
+<style id="align-widths-css">
+/* Width alignment pass (desktop, 901px+; phones and tablets unchanged).
+
+   1. The Framework: the Jung pull-quote ran 900px (the site-wide pull-quote rule) while the layer cards below it are 820px.
+      Quote now matches the cards. Pictures in every card and sub-card run the full width of the card text
+      instead of shrinking to fit one screen height. The split-panel figure keeps its own layout.
+   2. Where This Sits In The Canon: the six cards (and everything opened inside them) were 900px under an 820px intro.
+      They now line up with the text above, and their pictures run the full width of that text.
+   3. The Mirror of the Veda: intro line, top picture and cards all share the 820px column.
+   4. Before The Inquiry Can Begin: the intro is left-aligned and spans the same 900px as the cards below it. */
+@media (min-width:901px){
+  /* 1. THE FRAMEWORK */
+  html body #framework > .cosmo-quote{max-width:820px !important;}
+  html body #framework figure:not(.love-split-fig), html body #framework figure.sz-fig:not(.love-split-fig), html body #framework figure.art-dark:not(.love-split-fig), html body #framework figure.art-light:not(.love-split-fig){width:100% !important;max-width:100% !important;margin-left:0 !important;margin-right:0 !important;}
+  html body #framework figure:not(.love-split-fig) img, html body #framework figure:not(.love-split-fig) img.sz-img{width:100% !important;max-width:100% !important;max-height:none !important;height:auto !important;margin-left:0 !important;margin-right:0 !important;}
+
+  /* 2. WHERE THIS SITS IN THE CANON */
+  html body #canon-map #canon-all-content > *{max-width:820px !important;margin-left:auto !important;margin-right:auto !important;box-sizing:border-box;}
+  html body #canon-map figure:not(.love-split-fig), html body #canon-map figure.sz-fig:not(.love-split-fig), html body #canon-map figure.art-dark:not(.love-split-fig), html body #canon-map figure.art-light:not(.love-split-fig){width:100% !important;max-width:100% !important;margin-left:0 !important;margin-right:0 !important;}
+  html body #canon-map figure:not(.love-split-fig) img, html body #canon-map figure:not(.love-split-fig) img.sz-img{width:100% !important;max-width:100% !important;max-height:none !important;height:auto !important;margin-left:0 !important;margin-right:0 !important;}
+
+  /* 3. THE MIRROR OF THE VEDA */
+  html body #mirror-of-the-veda > .sec-sub.sec-sub{max-width:820px !important;}
+  html body #mirror-of-the-veda > figure.art-dark, html body #mirror-of-the-veda > figure.art-light{width:100% !important;max-width:820px !important;margin-left:auto !important;margin-right:auto !important;}
+  html body #mirror-of-the-veda figure:not(.love-split-fig) img, html body #mirror-of-the-veda figure:not(.love-split-fig) img.sz-img{width:100% !important;max-width:100% !important;max-height:none !important;height:auto !important;margin-left:0 !important;margin-right:0 !important;}
+}
+/* 4. BEFORE THE INQUIRY CAN BEGIN: intro text left-aligned (all widths); on desktop it spans the card column. */
+html body #qualified-seeker > p:not(.phil-line){text-align:left !important;}
+@media (min-width:901px){
+  html body #qualified-seeker > p:not(.phil-line){max-width:900px !important;}
+}
+</style>
 </head>
 <body>
 
