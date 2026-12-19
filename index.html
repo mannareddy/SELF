@@ -29514,6 +29514,86 @@ init();
 
 })();
 
+
+/* ── WARM IMAGES ON INTENT ───────────────────────────────────────────────
+   Nearly every image is loading="lazy" and sits inside a collapsed card, so
+   the browser doesn't fetch it until the card is already opening: the first
+   time you open one, the picture arrives late. Fetch the images inside a card
+   the moment the reader shows intent (finger down on its button or link, the
+   New menu opening, the card actually opening), so they are usually ready by
+   the time the card has finished expanding. Already-loaded images are skipped,
+   so repeat visits cost nothing; only images inside the one card/target are
+   touched, never the whole page. */
+(function(){
+  var conn = navigator.connection || {};
+  if(conn.saveData) return;
+  function warm(root, cap){
+    if(!root || !root.querySelectorAll) return;
+    var imgs = root.tagName === 'IMG' ? [root] : root.querySelectorAll('img[loading="lazy"]');
+    var n = 0;
+    for(var i = 0; i < imgs.length && n < (cap || 24); i++){
+      var im = imgs[i];
+      if(im.loading === 'lazy' && !im.complete){ im.loading = 'eager'; n++; }
+    }
+  }
+  window.warmImages = warm;
+  function byId(id){ return id ? document.getElementById(id) : null; }
+  // For a link: its target, the card/wrap that holds it, and the most specific
+  // data-expand wraps (the last ids are the narrowest, the first is often a whole section).
+  function warmForLink(a, light){
+    var c1 = light ? 4 : 24, c2 = light ? 4 : 16;
+    var href = a.getAttribute('href') || '';
+    var t = href.charAt(0) === '#' ? byId(href.slice(1)) : null;
+    if(t){
+      warm(t, c1);
+      var holder = t.closest('.framework-subcard, .framework-card, .section-collapse-wrap');
+      if(holder && holder !== t) warm(holder, c2);
+    }
+    var extra = (a.getAttribute('data-expand') || '').split(/\s+/).filter(Boolean);
+    extra.slice(-1).forEach(function(id){ warm(byId(id), c2); });
+  }
+  window.warmForLink = warmForLink;
+
+  // 1. a card or subcard about to open (finger/pointer down, before the click lands)
+  function onIntent(e){
+    var el = e.target && e.target.closest ? e.target : null;
+    if(!el) return;
+    var link = el.closest('a[href^="#"]');
+    if(link && (link.hasAttribute('data-expand') || (window.__navLinkSel && link.matches(window.__navLinkSel)))) { warmForLink(link); return; }
+    var card = el.closest('.framework-subcard.collapsed, .framework-card.collapsed');
+    if(card) warm(card, 24);
+    var btn = el.closest('.collapse-toggle-btn');
+    if(btn){
+      var m = /sectionCollapse\('([^']+)'/.exec(btn.getAttribute('onclick') || '');
+      if(m) warm(byId(m[1]), 24);
+    }
+  }
+  document.addEventListener('pointerdown', onIntent, {capture:true, passive:true});
+
+  // 2. the section that is actually opening (covers links, Expand All, scripts)
+  if(typeof window.sectionCollapse === 'function'){
+    var orig = window.sectionCollapse;
+    window.sectionCollapse = function(id){
+      try{ warm(byId(id), 24); }catch(_){}
+      return orig.apply(this, arguments);
+    };
+  }
+
+  // 3. New menu: warm its few entries as soon as it is looked at, so the
+  //    first tap already has its pictures on the way (mobile screen + desktop dropdown)
+  function warmNewMenu(){
+    document.querySelectorAll('#newMenuPanelMobile a').forEach(function(a){ warmForLink(a, true); });
+  }
+  var done = false;
+  function once(){ if(done) return; done = true; warmNewMenu(); }
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest && e.target.closest('button.mnav-row[data-target="new"]');
+    if(b) once();
+  }, true);
+  document.querySelectorAll('.nav-dropdown-wrap').forEach(function(w){
+    if(w.querySelector('#newMenuPanel')){ w.addEventListener('mouseenter', once, {once:true}); w.addEventListener('focusin', once, {once:true}); }
+  });
+})();
 </script>
 
 <!-- ══════════════════ PATTERN ASSESSMENT: Body-to-Self, 31 questions, open results ══════════════════ -->
