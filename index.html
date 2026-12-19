@@ -27563,6 +27563,7 @@ function updateNav(){
 
       var menuOpen = document.body.classList.contains('mnav-open');
       var openedWrap = false, clickedCard = false;
+      if(window.warmForLink) window.warmForLink(this);
 
       // 1. every collapsed section wrap around (or at) the target
       var wraps = [], n = target;
@@ -29620,7 +29621,7 @@ init();
   // 3. New menu: warm its few entries as soon as it is looked at, so the
   //    first tap already has its pictures on the way (mobile screen + desktop dropdown)
   function warmNewMenu(){
-    document.querySelectorAll('#newMenuPanelMobile a').forEach(function(a){ warmForLink(a, true); });
+    document.querySelectorAll('#newMenuPanelMobile a, #newMenuPanel a').forEach(function(a){ warmForLink(a, true); });
   }
   var done = false;
   function once(){ if(done) return; done = true; warmNewMenu(); }
@@ -29631,6 +29632,28 @@ init();
   document.querySelectorAll('.nav-dropdown-wrap').forEach(function(w){
     if(w.querySelector('#newMenuPanel')){ w.addEventListener('mouseenter', once, {once:true}); w.addEventListener('focusin', once, {once:true}); }
   });
+
+  // 4. Desktop: hovering (or keyboard-focusing) a dropdown entry for a moment
+  //    fetches that entry's pictures in full, ahead of the click.
+  var hoverTimer = null;
+  function hoverIn(e){
+    if(window.innerWidth <= 900) return;
+    var a = e.target && e.target.closest ? e.target.closest('.nav-dropdown-panel a[href^="#"], .nav-flyout-panel a[href^="#"]') : null;
+    if(!a) return;
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(function(){ warmForLink(a); }, 70);
+  }
+  function hoverOut(){ clearTimeout(hoverTimer); }
+  document.addEventListener('mouseover', hoverIn, {passive:true});
+  document.addEventListener('focusin', hoverIn);
+  document.addEventListener('mouseout', hoverOut, {passive:true});
+
+  // 5. Desktop, idle time after load: a light head start on the New menu
+  //    entries (the most likely first clicks) so even the first tap is quick.
+  if(window.innerWidth > 900 && !(conn.effectiveType && /^(slow-2g|2g|3g)$/.test(conn.effectiveType))){
+    var idle = window.requestIdleCallback || function(fn){ return setTimeout(fn, 1500); };
+    window.addEventListener('load', function(){ idle(function(){ once(); }, {timeout: 6000}); });
+  }
 })();
 </script>
 
