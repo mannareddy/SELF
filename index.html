@@ -27558,22 +27558,30 @@ function updateNav(){
       }
       // let the open animations (.4-.55s) and pinScroll()'s 600ms hold finish,
       // and the mobile menu finish closing, before measuring anything
-      var delay = (clickedCard ? 700 : (openedWrap ? 650 : 0)) + (menuOpen ? 450 : 0);
-      /* MOBILE: while the menu is open the body is pinned with position:fixed;
-         closing it leaves the page at scrollY 0 (the landing page) until the
-         delayed landing below fires, so the hero showed for ~0.5-1.2s before
-         the real section. Land on the target as soon as the menu has unlocked
-         the page (it is still fading out over it), and let navLandOn's
-         per-frame hold keep the target under the nav bar while cards open. */
-      if(menuOpen && delay > 0){
-        requestAnimationFrame(function(){ requestAnimationFrame(function(){
-          setTimeout(function(){ window.navLandOn(target); }, 40);
-        }); });
+      var baseDelay = clickedCard ? 700 : (openedWrap ? 650 : 0);
+      if(menuOpen && typeof window.closeMobileNav === 'function'){
+        /* MOBILE: the open menu pins the page with position:fixed, so the page
+           underneath sits at the top (the landing page). Closing the menu first
+           and landing later showed that landing page through the fade. Instead:
+           release the page lock but keep the opaque menu on screen, jump to the
+           target underneath it (navLandOn keeps it pinned while cards open),
+           and only then fade the menu out over the finished position. */
+        window.__navHolding = true;
+        window.closeMobileNav(true, true);
+        requestAnimationFrame(function(){
+          window.navLandOn(target);   // first placement happens synchronously in here
+          // start the hold timer only after the page has really jumped (the main
+          // thread can be busy for a few hundred ms laying out this big page)
+          setTimeout(function(){
+            if(typeof window.finishMobileNavClose === 'function') window.finishMobileNavClose();
+            window.__navHolding = false;
+          }, (openedWrap || clickedCard) ? 500 : 120);
+        });
       }
       setTimeout(function(){
         window.navLandOn(target);
         setActive(id);
-      }, delay);
+      }, baseDelay + (menuOpen ? 60 : 0));
     });
   });
 
@@ -27654,9 +27662,11 @@ function updateNav(){
       document.body.style.top = (-scrollY) + 'px';
       document.body.classList.add('mnav-open');
     }
-    function closeMenu(skipScrollRestore){
-      toggle.setAttribute('aria-expanded','false');
-      panel.classList.remove('open');
+    function closeMenu(skipScrollRestore, keepPanel){
+      if(!keepPanel){
+        toggle.setAttribute('aria-expanded','false');
+        panel.classList.remove('open');
+      }
       document.body.classList.remove('mnav-open');
       var scrollY = parseInt(document.body.dataset.mnavScrollY || '0', 10);
       document.body.style.top = '';
@@ -27673,11 +27683,16 @@ function updateNav(){
       // following) still need the restore, since nothing else will do it.
       if(!skipScrollRestore) window.scrollTo(0, scrollY);
       // Always reopen at the root screen, matching the desktop mega-menu's
-      // non-persistent state.
-      resetStack();
+      // non-persistent state (a held-open menu resets once it finishes closing).
+      if(!keepPanel) resetStack();
     }
 
     window.closeMobileNav = closeMenu;
+    window.finishMobileNavClose = function(){
+      toggle.setAttribute('aria-expanded','false');
+      panel.classList.remove('open');
+      resetStack();
+    };
 
     toggle.addEventListener('click', function(e){
       e.stopPropagation();
@@ -27689,12 +27704,17 @@ function updateNav(){
       a.addEventListener('click', function(){
         var href = a.getAttribute('href');
         var isNavLink = !!href && href.charAt(0) === '#';
+        if(window.__navHolding) return; // nav handler is holding the menu until the page has landed
         closeMenu(isNavLink);
       });
     });
 
     // Close when tapping outside the panel (backdrop)
     document.addEventListener('click', function(e){
+      // Script-fired clicks (the nav handler clicking a collapsed card open) are
+      // not backdrop taps; treating them as one closed the menu early and
+      // snapped the page back to the top before the section landed.
+      if(e.isTrusted === false || window.__navHolding) return;
       if(panel.classList.contains('open') &&
          !panel.contains(e.target) &&
          e.target !== toggle &&
