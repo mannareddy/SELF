@@ -4404,6 +4404,15 @@ body:not(#_a):not(#_b) #interrupting-the-reaction .ir-group-wrap .framework-subc
 body:not(#_a):not(#_b) #interrupting-the-reaction .ir-group-wrap .framework-subcard > .section-collapse-label{font-family:var(--serif) !important;font-size:13px !important;font-style:italic;letter-spacing:0 !important;line-height:1.85 !important;text-transform:none !important;color:var(--grey) !important;}
 @media (max-width:640px){body:not(#_a):not(#_b) #interrupting-the-reaction .ir-group-wrap .framework-subcard > h4{font-size:12.5px !important;letter-spacing:1px;}}
 </style>
+<style id="framework-subcard-type-css">
+/* Framework section sub-cards: same type as nested sub-headers elsewhere (as in Interrupting the Reaction), and a gap between the card name/description and the content that opens under it. */
+body:not(#_a):not(#_b):not(#_c) #framework .framework-subcard > h4{font-family:var(--sans) !important;font-size:14px !important;font-weight:500 !important;letter-spacing:1.5px !important;line-height:1.4 !important;text-transform:uppercase;color:var(--gold);opacity:.85;white-space:normal !important;overflow:visible !important;text-overflow:clip !important;margin:0 0 6px !important;}
+body:not(#_a):not(#_b):not(#_c) #framework .framework-subcard > .section-collapse-label{font-family:var(--serif) !important;font-size:13px !important;font-style:italic;letter-spacing:0 !important;line-height:1.85 !important;text-transform:none !important;color:var(--grey) !important;}
+body:not(#_a):not(#_b):not(#_c) #framework .framework-subcard > .framework-subcard-content::before{content:"";display:block;height:14px;}
+body:not(#_a):not(#_b):not(#_c) #framework .framework-subcard > .framework-subcard-content:has(> figure:first-child)::before{display:none;}
+@media (min-width:641px){body:not(#_a):not(#_b):not(#_c) #framework .framework-subcards{gap:28px !important;}}
+@media (max-width:640px){body:not(#_a):not(#_b):not(#_c) #framework .framework-subcard > h4{font-size:12.5px !important;letter-spacing:1px !important;}}
+</style>
 <style id="ir-subcard-gap-css">
 /* Sub-cards use the site's nested-card rhythm: 28px desktop, 32px mobile. */
 body:not(#_a):not(#_b) #interrupting-the-reaction .ir-group-wrap{gap:28px !important;}
