@@ -4367,6 +4367,15 @@ html body #patanjali *:not(.cmap-fig) > .sz-wrap{width:100% !important;max-width
 html body #patanjali *:not(.cmap-fig) > .sz-wrap img{width:100% !important;max-width:100% !important;max-height:none !important;height:auto !important;margin-left:0 !important;margin-right:0 !important;}
 }
 </style>
+<style id="interrupting-image-width-css">
+/* Desktop: pictures in Interrupting the Reaction (all cards and sub-cards) run the full width of their card text instead of shrinking to fit one screen height. The flashlight and split-panel figures keep their own layout. */
+@media (min-width:901px){
+html body #interrupting-the-reaction figure:not(.love-split-fig), html body #interrupting-the-reaction figure.sz-fig:not(.love-split-fig), html body #interrupting-the-reaction figure.art-dark:not(.love-split-fig), html body #interrupting-the-reaction figure.art-light:not(.love-split-fig){width:100% !important;max-width:100% !important;margin-left:0 !important;margin-right:0 !important;}
+html body #interrupting-the-reaction figure:not(.love-split-fig) img, html body #interrupting-the-reaction figure:not(.love-split-fig) img.sz-img{width:100% !important;max-width:100% !important;max-height:none !important;height:auto !important;margin-left:0 !important;margin-right:0 !important;}
+html body #interrupting-the-reaction .sz-wrap{width:100% !important;max-width:100% !important;margin-left:0 !important;margin-right:0 !important;}
+html body #interrupting-the-reaction .sz-wrap img{width:100% !important;max-width:100% !important;max-height:none !important;height:auto !important;margin-left:0 !important;margin-right:0 !important;}
+}
+</style>
 <style id="mobile-card-gap-css">
 /* Phones (640px and under): stacked cards sit close together, like the canon-map cards. Cards use the shared --card-row-gap (a closed card leaves 8px less, since the next header adds 8px).
    Desktop uses the same variable, and nested subcards keep their own gap. */
