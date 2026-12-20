@@ -4445,6 +4445,14 @@ body:not(#_a):not(#_b):not(#_c) #framework .framework-subcard > .framework-subca
 @media (min-width:641px){body:not(#_a):not(#_b):not(#_c) #framework .framework-subcards{gap:28px !important;}}
 @media (max-width:640px){body:not(#_a):not(#_b):not(#_c) #framework .framework-subcard > h4{font-size:12.5px !important;letter-spacing:1px !important;}}
 </style>
+<style id="framework-subcard-button-align-css">
+/* Framework section sub-cards (mobile + desktop): the Expand button sits level with the card TITLE (row 1), not centred
+   on title + description together. The description stays in the left column beneath the title. */
+body:not(#_a):not(#_b):not(#_c) #framework .framework-subcard{align-items:start !important;}
+body:not(#_a):not(#_b):not(#_c) #framework .framework-subcard > h4{align-self:center;margin:0 !important;}
+body:not(#_a):not(#_b):not(#_c) #framework .framework-subcard > .section-collapse-label{margin-top:6px !important;}
+body:not(#_a):not(#_b):not(#_c) #framework .framework-subcard::after{grid-row:1 !important;align-self:center;}
+</style>
 <style id="ir-subcard-gap-css">
 /* Sub-cards use the site's nested-card rhythm: 28px desktop, 32px mobile. */
 body:not(#_a):not(#_b) #interrupting-the-reaction .ir-group-wrap{gap:28px !important;}
