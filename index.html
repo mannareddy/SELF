@@ -4447,11 +4447,12 @@ body:not(#_a):not(#_b):not(#_c) #framework .framework-subcard > .framework-subca
 </style>
 <style id="framework-subcard-button-align-css">
 /* Framework section sub-cards (mobile + desktop): the Expand button sits level with the card TITLE (row 1), not centred
-   on title + description together. The description stays in the left column beneath the title. */
+   on title + description together. The description stays in the left column beneath the title.
+   The negative block margin stops the taller button from stretching row 1, so title-to-description spacing is unchanged. */
 body:not(#_a):not(#_b):not(#_c) #framework .framework-subcard{align-items:start !important;}
 body:not(#_a):not(#_b):not(#_c) #framework .framework-subcard > h4{align-self:center;margin:0 !important;}
 body:not(#_a):not(#_b):not(#_c) #framework .framework-subcard > .section-collapse-label{margin-top:6px !important;}
-body:not(#_a):not(#_b):not(#_c) #framework .framework-subcard::after{grid-row:1 !important;align-self:center;}
+body:not(#_a):not(#_b):not(#_c) #framework .framework-subcard::after{grid-row:1 !important;align-self:center;margin:-30px 0 !important;}
 </style>
 <style id="ir-subcard-gap-css">
 /* Sub-cards use the site's nested-card rhythm: 28px desktop, 32px mobile. */
