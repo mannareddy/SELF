@@ -27778,6 +27778,14 @@ function updateNav(){
           }, (openedWrap || clickedCard) ? 500 : 120);
         });
       }
+      else if(baseDelay > 0){
+        /* DESKTOP: with nothing to wait for, the page used to sit on whatever the
+           reader was looking at while the cards opened (about 0.7-1.2s), and only
+           then jump to the section. Jump on the next frame instead; navLandOn's
+           per-frame hold keeps the target under the nav bar while the cards open,
+           and the delayed call below stays as the final settle. */
+        requestAnimationFrame(function(){ window.navLandOn(target); });
+      }
       setTimeout(function(){
         window.navLandOn(target);
         setActive(id);
