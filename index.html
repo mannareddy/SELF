@@ -27805,33 +27805,6 @@ function updateNav(){
     })();
   };
 
-  /* Desktop menu jumps: keep the page area covered while cards open and pictures
-     arrive, then fade in on the finished position, so no in-between content shows. */
-  var veilRun = 0;
-  function navVeil(target, minMs){
-    var v = document.getElementById('navVeil');
-    if(!v){
-      v = document.createElement('div'); v.id = 'navVeil'; v.setAttribute('aria-hidden','true');
-      v.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:998;pointer-events:none;opacity:0;';
-      document.body.appendChild(v);
-    }
-    var run = ++veilRun, t0 = Date.now(), lastH = 0, lastTop = null, since = t0;
-    v.style.top = NAV_OFFSET + 'px';
-    v.style.background = getComputedStyle(document.body).backgroundColor;
-    v.style.transition = 'none'; v.style.opacity = '1';
-    (function tick(){
-      if(run !== veilRun) return;
-      var now = Date.now(), h = document.body.scrollHeight, top = Math.round(target.getBoundingClientRect().top);
-      if(h !== lastH || top !== lastTop){ lastH = h; lastTop = top; since = now; }
-      /* The veil only covers the cards opening and the layout settling. It no longer
-         waits for pictures: on a first visit (cold cache) that held the page blank for
-         up to 2.8s. Pictures now simply appear in place as they arrive (their space is
-         already reserved by width/height), with the text readable straight away. */
-      if(now - t0 < 1400 && (now - t0 < minMs || now - since < 300)){ requestAnimationFrame(tick); return; }
-      v.style.transition = 'opacity .25s ease'; v.style.opacity = '0';
-    })();
-  }
-
   document.querySelectorAll(NAV_LINK_SEL).forEach(function(link){
     link.addEventListener('click', function(e){
       var href = this.getAttribute('href');
@@ -27881,7 +27854,6 @@ function updateNav(){
       // let the open animations (.4-.55s) and pinScroll()'s 600ms hold finish,
       // and the mobile menu finish closing, before measuring anything
       var baseDelay = clickedCard ? 700 : (openedWrap ? 650 : 0);
-      if(!menuOpen && window.innerWidth > 900) navVeil(target, baseDelay + 150);
       if(menuOpen && typeof window.closeMobileNav === 'function'){
         /* MOBILE: the open menu pins the page with position:fixed, so the page
            underneath sits at the top (the landing page). Closing the menu first
