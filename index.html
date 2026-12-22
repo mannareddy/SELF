@@ -27823,12 +27823,11 @@ function updateNav(){
       if(run !== veilRun) return;
       var now = Date.now(), h = document.body.scrollHeight, top = Math.round(target.getBoundingClientRect().top);
       if(h !== lastH || top !== lastTop){ lastH = h; lastTop = top; since = now; }
-      var box = target.closest('.framework-card, .section-collapse-wrap') || target;
-      var waiting = Array.prototype.some.call(box.querySelectorAll('img'), function(im){
-        var r = im.getBoundingClientRect();
-        return !im.complete && r.bottom > 0 && r.top < window.innerHeight;
-      });
-      if(now - t0 < 2800 && (now - t0 < minMs || now - since < 300 || waiting)){ requestAnimationFrame(tick); return; }
+      /* The veil only covers the cards opening and the layout settling. It no longer
+         waits for pictures: on a first visit (cold cache) that held the page blank for
+         up to 2.8s. Pictures now simply appear in place as they arrive (their space is
+         already reserved by width/height), with the text readable straight away. */
+      if(now - t0 < 1400 && (now - t0 < minMs || now - since < 300)){ requestAnimationFrame(tick); return; }
       v.style.transition = 'opacity .25s ease'; v.style.opacity = '0';
     })();
   }
