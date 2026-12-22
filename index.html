@@ -27790,6 +27790,7 @@ function updateNav(){
     EVENTS.forEach(function(ev){ window.addEventListener(ev, cancel, {passive:true}); });
     function finish(){
       EVENTS.forEach(function(ev){ window.removeEventListener(ev, cancel); });
+      window.__navLandingUntil = 0;   // landing is done: card clicks get their normal pinScroll() again
       cacheSectionTops();
     }
     function place(){
@@ -27819,6 +27820,7 @@ function updateNav(){
 
       var menuOpen = document.body.classList.contains('mnav-open');
       var openedWrap = false, clickedCard = false;
+      window.__navLandingUntil = Date.now() + 3500;   // keep pinScroll() out of the way (see pinScroll)
       if(window.warmForLink) window.warmForLink(this);
 
       // 1. every collapsed section wrap around (or at) the target
@@ -28732,9 +28734,14 @@ function toggleFoundation(btn){
    the reader looking at the card they actually clicked. ── */
 function pinScroll(el){
   if(!el) return;
+  /* A menu jump (navLandOn) is placing the page. The pin holds the reader's OLD
+     position, so running both made them take turns every frame (about a third of a
+     second of the screen being dragged and pulled). The jump owns the scroll. */
+  if(Date.now() < (window.__navLandingUntil || 0)) return;
   var pinTop = el.getBoundingClientRect().top;
   var until = Date.now() + 600;
   function tick(){
+    if(Date.now() < (window.__navLandingUntil || 0)) return;
     var delta = el.getBoundingClientRect().top - pinTop;
     // scrollBy(x,y) inherits the page's scroll-behavior:smooth, so each
     // per-frame correction was itself kicking off a smooth-scroll toward
