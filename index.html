@@ -4416,6 +4416,14 @@ html body #interrupting-the-reaction .sz-wrap img{width:100% !important;max-widt
   body:not(#_a):not(#_b) :is(#interrupting-the-reaction,#framework,#full-attention,#bondage-of-knowing,#portals-to-presence,#ripple-to-world,#masters,#matrix-of-logic,#excavating-the-self,#mirror-of-the-veda,#orders-of-reality,#two-paths-truth) .framework-subcard > .framework-subcard-content{grid-column:1 / -1;grid-row:3;}
 }
 </style>
+<style id="masters-subcard-type-css">
+body:not(#_a):not(#_b):not(#_c) #marcus-citadel-content .framework-subcard > h4,body:not(#_a):not(#_b):not(#_c) #living-christ-content .framework-subcard > h4{font-family:var(--sans) !important;font-size:14px !important;font-weight:500 !important;letter-spacing:1.5px !important;line-height:1.4 !important;text-transform:uppercase;color:var(--gold);opacity:.85;white-space:normal !important;margin:0 0 6px !important;}
+body:not(#_a):not(#_b):not(#_c) #marcus-citadel-content .framework-subcard > .section-collapse-label,body:not(#_a):not(#_b):not(#_c) #living-christ-content .framework-subcard > .section-collapse-label{font-family:var(--serif) !important;font-size:13px !important;font-style:italic;letter-spacing:0 !important;line-height:1.85 !important;text-transform:none !important;color:var(--grey) !important;}
+body:not(#_a):not(#_b):not(#_c) #marcus-citadel-content .framework-subcard,body:not(#_a):not(#_b):not(#_c) #living-christ-content .framework-subcard{margin-top:28px !important;}
+body:not(#_a):not(#_b):not(#_c) #marcus-citadel-content .framework-subcard > .framework-subcard-content::before,body:not(#_a):not(#_b):not(#_c) #living-christ-content .framework-subcard > .framework-subcard-content::before{content:"";display:block;height:14px;}
+@media (max-width:640px){body:not(#_a):not(#_b):not(#_c) #marcus-citadel-content .framework-subcard > h4,body:not(#_a):not(#_b):not(#_c) #living-christ-content .framework-subcard > h4{font-size:12.5px !important;letter-spacing:1px !important;}body:not(#_a):not(#_b):not(#_c) #marcus-citadel-content .framework-subcard,body:not(#_a):not(#_b):not(#_c) #living-christ-content .framework-subcard{margin-top:20px !important;}}
+</style>
+
 <style id="desktop-subcard-row-css">
 /* Desktop (641px and up): the boxed expand cards take the same plain-row look as the other expand cards:
    serif name, small spaced description, bordered Expand button on the right, no box, the shared card row gap (--card-row-gap) between rows. */
@@ -22880,7 +22888,6 @@ rgba(var(--accent-gold-rgb),.06) 0%,transparent 65%);">
     </div>
   </div>
 
-  <p style="font-family:var(--sans);font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);opacity:.7;text-align:left;max-width:900px;margin:44px auto 4px;">The Greek Maxim</p>
   <div class="ego-sub-header" id="thales-hardest" style="max-width:900px;scroll-margin-top:56px;">
     <div class="ego-sub-header-text">
       <h3>Thales</h3>
@@ -22904,7 +22911,6 @@ rgba(var(--accent-gold-rgb),.06) 0%,transparent 65%);">
     <p style="margin:22px 0 8px;padding-top:14px;border-top:1px solid rgba(var(--accent-gold-rgb),0.28);font-size:14px;color:var(--grey);line-height:1.8;text-align:left;"><a class="src-tag src-trad" href="#sources" style="margin:0 8px 0 0;vertical-align:middle;">Traditional Source</a> <span style="font-family:var(--sans);font-size:12px;letter-spacing:.3px;color:var(--dim);line-height:1.7;">Diogenes Laertius, <em>Lives of the Eminent Philosophers</em>, Book 1 (Thales)</span></p>
 </div>
 
-  <p style="font-family:var(--sans);font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);opacity:.7;text-align:left;max-width:900px;margin:44px auto 4px;">A Christmas Reflection</p>
 <div class="ego-sub-header" id="living-christ" style="max-width:900px;scroll-margin-top:56px;">
 <div class="ego-sub-header-text"><h3>The Living Message of Christ</h3><p>Humility, service and the great soul</p></div>
 <button class="collapse-toggle-btn" onclick="sectionCollapse('living-christ-content',this)">Expand &#9660;</button>
@@ -22945,7 +22951,6 @@ rgba(var(--accent-gold-rgb),.06) 0%,transparent 65%);">
 <p style="margin:8px 0;font-size:14px;color:var(--grey);line-height:1.8;"><a class="src-tag src-applied" href="#sources" style="margin:0 8px 0 0;vertical-align:middle;">Applied Framework</a> <span style="font-family:var(--sans);font-size:12px;color:var(--dim);">The bridge, the remembrance circle and the comparison table</span></p>
 </div>
 
-  <p style="font-family:var(--sans);font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);opacity:.7;text-align:left;max-width:900px;margin:44px auto 4px;">Stoicism in Depth</p>
   <div class="ego-sub-header" id="marcus-citadel" style="max-width:900px;scroll-margin-top:56px;">
     <div class="ego-sub-header-text">
       <h3>Marcus Aurelius &middot; The Citadel, Built</h3>
@@ -22954,9 +22959,14 @@ rgba(var(--accent-gold-rgb),.06) 0%,transparent 65%);">
     <button class="collapse-toggle-btn" onclick="sectionCollapse('marcus-citadel-content',this)">Expand &#9660;</button>
   </div>
   <div id="marcus-citadel-content" class="section-collapse-wrap collapsed" style="max-width:900px;margin:20px auto 48px;text-align:left;">
-    <p style="font-family:var(--serif);font-size:clamp(15px,2vw,18px);color:var(--mid);line-height:1.9;margin:0 0 20px;">Marcus never wrote <em>Meditations</em> for readers. It is the private notebook of an emperor &mdash; years of frontier war, and in 175 AD a betrayal by his own general, Avidius Cassius, who declared himself emperor after a false report of Marcus&rsquo;s death. What fills the pages is not statecraft. It is a tired man arguing with himself about how to treat the people who frustrate him.</p>
+    <div id="marcus-private" class="framework-subcard collapsed" style="scroll-margin-top:56px;">
+<h4>The Private Notebook</h4><p class="section-collapse-label" style="margin-top:0;margin-bottom:8px;">Written for no reader</p>
+<div class="framework-subcard-content">
+<p style="font-family:var(--serif);font-size:clamp(15px,2vw,18px);color:var(--mid);line-height:1.9;margin:0 0 20px;">Marcus never wrote <em>Meditations</em> for readers. It is the private notebook of an emperor &mdash; years of frontier war, and in 175 AD a betrayal by his own general, Avidius Cassius, who declared himself emperor after a false report of Marcus&rsquo;s death. What fills the pages is not statecraft. It is a tired man arguing with himself about how to treat the people who frustrate him.</p>
 
     <figure style="margin:24px 0 16px;"><img src="./assets/images/stoic-citadel-banner.webp" alt="A lit lamp glowing on a writing desk inside a canvas military tent, while a storm, lightning and fighting rage on the plain outside." width="1376" height="381" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border:1.5px solid rgba(var(--accent-gold-rgb),0.45);"></figure>
+</div>
+</div>
 
         <div id="marcus-emergencies" class="framework-subcard collapsed" style="scroll-margin-top:56px;margin-top:8px;">
       <h4>Behind the Notebook</h4><p class="section-collapse-label" style="margin-top:0;margin-bottom:8px;">Plague, war and a general&rsquo;s revolt</p>
