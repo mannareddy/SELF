@@ -4787,6 +4787,13 @@ html body #qualified-seeker > p:not(.phil-line){text-align:left !important;}
 </style>
 <style id="q-gold-style">html body .q-gold:not(#_a):not(#_b):not(#_c):not(#_d),html body .q-gold:not(#_a):not(#_b):not(#_c):not(#_d) *{color:var(--gold) !important;}</style>
 <style id="five-fires-fit-css">@media (min-width:901px){html body #five-fires-content#five-fires-content figure:has(img[src*="dec-pv-"]),html body #five-fires-content#five-fires-content figure:has(img[src$="chandogya-five-fires.webp"]){width:min(100%,680px,calc((100vh - 180px) * 1.4606)) !important;margin-left:auto !important;margin-right:auto !important;}html body #five-fires-content#five-fires-content figure img[src*="dec-pv-"],html body #five-fires-content#five-fires-content figure img[src$="chandogya-five-fires.webp"]{width:100% !important;height:auto !important;max-height:none !important;}}</style>
+<style id="nav-jump-css">
+/* While a menu jump opens the cards/sections that hold its target, they open at once
+   instead of sliding open. With the slide, the page first landed on the still-closed
+   card (its header mid-screen, content blank) and was then dragged along as the card
+   grew. Lasts about a second after a menu click; ordinary card clicks still animate. */
+html.nav-jump *, html.nav-jump *::before, html.nav-jump *::after{transition:none !important;}
+</style>
 </head>
 <body>
 
@@ -27806,6 +27813,27 @@ function updateNav(){
     })();
   };
 
+  /* Wait until the cards/sections that hold the target have really opened before the
+     first jump. Landing while the card is still closed (height 0, hidden) put the page on
+     the closed card and then dragged it along as the card opened. With nav-jump active
+     the opening is instant, so this is usually one or two frames; 900ms is the safety cap. */
+  function navTargetOpen(t){
+    for(var n = t; n && n !== document.body; n = n.parentElement){
+      var c = n.classList;
+      if(c && (c.contains('framework-content') || c.contains('framework-subcard-content') || c.contains('section-collapse-wrap') || c.contains('p-body'))){
+        if(n.scrollHeight > 0 && n.getBoundingClientRect().height < n.scrollHeight - 2) return false;
+      }
+    }
+    return true;
+  }
+  function landWhenOpen(t, cb){
+    var t0 = Date.now();
+    (function chk(){
+      if(navTargetOpen(t) || Date.now() - t0 > 900){ cb(); return; }
+      requestAnimationFrame(chk);
+    })();
+  }
+
   document.querySelectorAll(NAV_LINK_SEL).forEach(function(link){
     link.addEventListener('click', function(e){
       var href = this.getAttribute('href');
@@ -27821,6 +27849,9 @@ function updateNav(){
       var menuOpen = document.body.classList.contains('mnav-open');
       var openedWrap = false, clickedCard = false;
       window.__navLandingUntil = Date.now() + 3500;   // keep pinScroll() out of the way (see pinScroll)
+      document.documentElement.classList.add('nav-jump');   // open cards instantly for this jump (see #nav-jump-css)
+      clearTimeout(window.__navJumpT);
+      window.__navJumpT = setTimeout(function(){ document.documentElement.classList.remove('nav-jump'); }, 1100);
       if(window.warmForLink) window.warmForLink(this);
 
       // 1. every collapsed section wrap around (or at) the target
@@ -27865,7 +27896,7 @@ function updateNav(){
            and only then fade the menu out over the finished position. */
         window.__navHolding = true;
         window.closeMobileNav(true, true);
-        requestAnimationFrame(function(){
+        requestAnimationFrame(function(){ landWhenOpen(target, function(){
           window.navLandOn(target);   // first placement happens synchronously in here
           // start the hold timer only after the page has really jumped (the main
           // thread can be busy for a few hundred ms laying out this big page)
@@ -27873,7 +27904,7 @@ function updateNav(){
             if(typeof window.finishMobileNavClose === 'function') window.finishMobileNavClose();
             window.__navHolding = false;
           }, (openedWrap || clickedCard) ? 500 : 120);
-        });
+        }); });
       }
       else if(baseDelay > 0){
         /* DESKTOP: with nothing to wait for, the page used to sit on whatever the
@@ -27881,7 +27912,7 @@ function updateNav(){
            then jump to the section. Jump on the next frame instead; navLandOn's
            per-frame hold keeps the target under the nav bar while the cards open,
            and the delayed call below stays as the final settle. */
-        requestAnimationFrame(function(){ window.navLandOn(target); });
+        requestAnimationFrame(function(){ landWhenOpen(target, function(){ window.navLandOn(target); }); });
       }
       setTimeout(function(){
         window.navLandOn(target);
@@ -28133,7 +28164,8 @@ function updateNav(){
      clicked card only once that's actually finished, removes the
      concurrent motion. ── */
   window.afterMaxHeightTransition = function afterMaxHeightTransition(el, cb){
-    if(!el){ cb(); return; }
+    if(!el || document.documentElement.classList.contains('nav-jump')){ cb(); return; }   // no transition to wait for during a menu jump
+
     var done = false;
     function finish(){
       if(done) return;
