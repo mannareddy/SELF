@@ -30958,13 +30958,13 @@ paRenderLastNote();
 <div id="szOverlay" role="dialog" aria-modal="true" aria-label="Enlarged image" aria-hidden="true">
   <div id="szBar"><span id="szHint">Click the image to zoom to full size</span>
     <button type="button" id="szClose" aria-label="Close enlarged image">Close &#10005;</button></div>
-  <div id="szStage"><img id="szImg" alt="" decoding="async"></div>
+  <div id="szStage"><img id="szImg" alt="" decoding="sync"></div>
 </div>
 <script id="slideZoomJS">
 (function(){
   var ov=document.getElementById('szOverlay'), img=document.getElementById('szImg'),
       stage=document.getElementById('szStage'), hint=document.getElementById('szHint'),
-      closeBtn=document.getElementById('szClose'), lastFocus=null;
+      closeBtn=document.getElementById('szClose'), lastFocus=null, openSeq=0;
   var ICON='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v4M6 14H2v-4M14 2l-5 5M2 14l5-5"/></svg>';
   var touch = window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
 
@@ -31001,12 +31001,22 @@ paRenderLastNote();
     ov.classList.remove('sz-full');
     stage.scrollTop=0; stage.scrollLeft=0;
     hint.textContent = touch ? 'Tap the image to enlarge, drag to pan' : 'Click the image to zoom in further';
-    ov.classList.add('sz-open'); ov.setAttribute('aria-hidden','false');
-    document.documentElement.classList.add('sz-lock');
-    fitSize();
-    closeBtn.focus();
+    // open only once the picture is decoded, so a black screen never shows first
+    var seq=++openSeq;
+    function show(){
+      if(seq!==openSeq) return;   // closed, or another picture was chosen meanwhile
+      openSeq++;                  // show once
+      ov.classList.add('sz-open'); ov.setAttribute('aria-hidden','false');
+      document.documentElement.classList.add('sz-lock');
+      fitSize();
+      closeBtn.focus();
+    }
+    if(img.decode){ img.decode().then(show,show); setTimeout(show,3000); }
+    else if(img.complete){ show(); }
+    else { img.onload=img.onerror=show; }
   }
   function close(){
+    openSeq++;
     ov.classList.remove('sz-open','sz-full'); ov.setAttribute('aria-hidden','true');
     document.documentElement.classList.remove('sz-lock');
     img.removeAttribute('src');
