@@ -31446,11 +31446,18 @@ html body #food-pace-content:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_
 html body #winter-apothecary-content:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) > .apo-sub{width:100% !important;max-width:100% !important;margin-left:0 !important;margin-right:0 !important;padding-left:0 !important;padding-right:0 !important;}
 }
 </style>
+<style id="framework-section-divider-css">
+/* One divider style between sections in Framework subcards */
+html body #framework-full-content .fsc-part ~ .fsc-part,
+html body #framework-full-content .fsc-part > div[style*="border-top"]{margin-top:34px !important;padding-top:26px !important;border-top:1px solid rgba(var(--accent-gold-rgb),0.5) !important;}
+</style>
 <script id="hl-no-dividers-js">
 /* Honest limit boxes have their own border: remove divider lines touching them. */
 (function(){
   function strip(el,side){
     if(!el||/\bhl-(box|framed)\b/.test(el.className))return;
+    /* Framework subcards keep the line between sections, even next to an Honest limit box */
+    if(side==='top'&&el.closest('#framework-full-content')&&el.matches('.fsc-part ~ .fsc-part, .fsc-part > div[style*="border-top"]'))return;
     if(el.tagName==='HR'){el.style.setProperty('display','none','important');return;}
     var c=getComputedStyle(el), other=side==='top'?'bottom':'top';
     if(parseFloat(c.borderLeftWidth)&&c.borderLeftStyle!=='none')return; /* a framed box, not a rule */
