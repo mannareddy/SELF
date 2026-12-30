@@ -20828,6 +20828,13 @@ html body .wlh-mobile > p{grid-column:1 / -1;}
 </section>
 
 <section class="section-wide" id="quantity-or-quality" style="scroll-margin-top:56px;">
+  <style id="qty-column-css">
+/* One shared column: description, image, table, quote and closing line have the same edges, text left aligned. */
+#quantity-or-quality > .sec-sub.sec-sub, #quantity-or-quality > figure, #quantity-or-quality > .self-table-wrap, #quantity-or-quality > p{box-sizing:border-box;width:100% !important;max-width:720px !important;margin-left:auto !important;margin-right:auto !important;}
+#quantity-or-quality > .sec-sub.sec-sub, #quantity-or-quality > p, #quantity-or-quality .self-table th, #quantity-or-quality .self-table td{text-align:left !important;}
+#quantity-or-quality > figure .sz-wrap, #quantity-or-quality > figure img{display:block;width:100% !important;max-width:100% !important;height:auto !important;max-height:none !important;margin-left:0 !important;margin-right:0 !important;}
+#quantity-or-quality .self-table{width:100% !important;}
+</style>
   <span class="label">Quantity or Quality</span>
   <h2 class="sec-title" style="font-size:clamp(22px,3.5vw,36px);font-weight:300;color:var(--white);max-width:700px;margin:0 auto 16px;line-height:1.5;">When the quality of life goes missing, we run after quantity to replace it.</h2>
   <p class="sec-sub" style="font-size:clamp(15px,2vw,19px);color:var(--grey);max-width:700px;margin:0 auto 40px;font-style:italic;line-height:1.85;"><a href="#four-defects-card" style="color:var(--gold);text-decoration:none;border-bottom:1px dotted var(--gold);">The Four Defects of Perception</a>, above, describe how the mind distorts what it sees. This is what it&rsquo;s chasing instead &mdash; and what it misses while it chases.</p>
