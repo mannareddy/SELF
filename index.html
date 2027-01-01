@@ -31749,5 +31749,11 @@ html body img.sz-img[src="./assets/images/moksha-yoga-orb.webp"]{width:420px !im
 <style id="backwards-image-width-css">@media(min-width:901px){html body #zoomScope figure img[src$="lm-life-backwards.webp"],html body #zoomScope figure img[src$="sacks-freedom-vine.webp"],html body #zoomScope figure img[src$="nature-dose-curve.webp"],html body #zoomScope figure img[src$="nature-busy-day.webp"]{width:100% !important;max-width:100% !important;max-height:none !important;height:auto !important;}html body #zoomScope figure:has(> img[src$="lm-life-backwards.webp"]){width:100% !important;}}</style>
 <style id="bargain-image-width-css">@media(min-width:901px){html body #conditional-bargain-detail figure,html body #conditional-bargain-detail figure img{width:100% !important;max-width:100% !important;max-height:none !important;margin-left:0 !important;margin-right:0 !important;}html body #conditional-bargain-detail figure img{height:auto !important;}}</style>
 <style id="kali-image-width-css">@media(min-width:901px){html body #kali-age-detail figure,html body #kali-age-detail figure img{width:100% !important;max-width:100% !important;max-height:none !important;}html body #kali-age-detail figure img{height:auto !important;}}html body #kali-inner-dial-detail figure img[src$="dec-ky-dial.webp"]{aspect-ratio:1376/768 !important;width:100% !important;height:auto !important;object-fit:contain !important;background:linear-gradient(90deg,#0a1b2c 50%,#0a1c2c 50%) !important;}</style>
+<style id="parable-row-align-css">
+/* Parable cards: image, source, title and story share row lines across each row of cards */
+@supports (grid-template-rows:subgrid){
+  body #parables-detail .mobile-stack-cards > div{display:grid !important;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 4;row-gap:0;align-content:start;}
+}
+</style>
 </body>
 </html>
